@@ -51,6 +51,7 @@ iac-modules/
 ├── stacks/
 │   └── azm_app_service/               # Pre-composed App Service stack
 │       ├── main.tf
+│       ├── variables.tf               # Symlink to the module's variables.tf
 │       └── outputs.tf
 ├── CHANGELOG.md
 ├── LICENSE

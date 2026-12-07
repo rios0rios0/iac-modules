@@ -78,9 +78,9 @@ iac-modules/
 4. **Format and validate:**
    ```bash
    terraform fmt -recursive   # auto-format all .tf files (run from repo root)
-   cd modules/<name> && terraform validate   # validate from within the module directory
+   cd modules/<name> && terraform init -backend=false && terraform validate   # validate from within the module directory
    ```
-   `terraform validate` must run inside a module directory — the repo has no root-level `.tf` files.
+   `terraform validate` must run inside an initialised module directory — the repo has no root-level `.tf` files.
 5. Add a changelog fragment: `chlog new --kind <Kind> --body '...'`. Never edit `CHANGELOG.md` — it is generated from the fragments.
 6. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow) (Conventional Commits: `feat:`, `fix:`, `chore:`, etc.).
 7. Open a pull request against `main`.
@@ -119,7 +119,7 @@ docker run --rm -v "$(pwd):/app" terragrunt-aws terraform init
 
 - Module directories use the cloud prefix followed by a snake_case resource name: `azm_<resource>` (Azure), `aws_<resource>` (AWS).
 - Terraform resources inside modules use descriptive, lowercase names consistent with the module's purpose.
-- Variables and outputs follow Terraform community style: `snake_case` names, with `description` and `type` attributes always present.
+- Variables and outputs follow Terraform community style: `snake_case` names; variables always carry `type` and `description`, outputs carry `description` (Terraform `output` blocks do not accept `type`).
 
 ### Module structure
 
@@ -168,7 +168,7 @@ No Terraform validation workflow runs on pull requests at present; validation is
 1. Create a directory under `modules/` with the appropriate prefix (e.g., `modules/azm_my_resource/`).
 2. Add `main.tf`, `variables.tf`, and `outputs.tf`.
 3. Document variables and outputs with `description` attributes.
-4. Run `terraform fmt -recursive` and `terraform validate` inside the new directory.
+4. Run `terraform fmt -recursive`, then `terraform init -backend=false && terraform validate` inside the new directory.
 5. Add a changelog fragment: `chlog new --kind Added --body 'added the <module> module'`.
 
 ### Add a new stack
@@ -186,7 +186,7 @@ No Terraform validation workflow runs on pull requests at present; validation is
 
 ## Troubleshooting
 
-- **`terraform validate` fails after `fmt`:** Ensure you are running `validate` from within the module directory, not the repository root (which has no root-level `.tf` files).
+- **`terraform validate` fails after `fmt`:** Ensure you are running `validate` from within the module directory, not the repository root (which has no root-level `.tf` files), and that the directory was initialised with `terraform init -backend=false`.
 - **Docker image build fails:** Check that the `containers/` context path is provided correctly — the build context must be `containers/`, not the repo root.
 - **PowerShell provisioner fails:** Verify that `pwsh` (PowerShell Core) is installed in the execution environment or use the `terragrunt-azm` Docker image which includes it.
 

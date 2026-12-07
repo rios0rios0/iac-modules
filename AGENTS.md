@@ -17,13 +17,14 @@ Modules are referenced externally via `github.com/rios0rios0/iac-modules//module
 ## Naming Conventions
 
 - Module directories: `azm_<resource>` (Azure), `aws_<resource>` (AWS).
-- Variables and outputs: `snake_case` with `type` and `description` always present.
+- Variables and outputs: `snake_case`; variables carry `type` and `description`, outputs carry `description`
+  (Terraform `output` blocks reject `type`).
 
 ## Build & Validate
 
 ```bash
-terraform fmt -recursive        # format all .tf files
-terraform validate               # run from within the module directory, not repo root
+terraform fmt -recursive        # format all .tf files, from the repo root
+cd modules/<name> && terraform init -backend=false && terraform validate  # per module; validate needs init
 docker build -t terragrunt-azm -f containers/terragrunt-azm.Dockerfile containers/
 docker build -t terragrunt-aws -f containers/terragrunt-aws.Dockerfile containers/
 ```
