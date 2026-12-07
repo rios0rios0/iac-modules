@@ -18,7 +18,7 @@ development practices, refer to the **[Development Guide](https://github.com/rio
 4. Validate:
    ```bash
    terraform fmt -recursive                    # from the repository root
-   cd modules/<name> && terraform validate     # inside each touched module; the root has no .tf files
+   cd modules/<name> && terraform init -backend=false && terraform validate  # inside each touched module; the root has no .tf files
    ```
 5. Add a changelog fragment — never edit `CHANGELOG.md`, which is generated from them:
    ```bash

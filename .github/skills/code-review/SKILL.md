@@ -71,7 +71,7 @@ them before the generic ones.
 - **Stacks compose modules, they do not duplicate them.** Logic copied from a module into `stacks/` will drift.
 - **Every variable has a `description` and, where it is safe, a `type` and a default.** An undescribed variable becomes an undocumented interface.
 - **`terraform fmt -recursive` runs from the repository root; `terraform validate` runs inside a module directory** — there are no root-level `.tf` files, so validating from the root proves nothing.
-- **The runner Dockerfiles pin their Terraform, Terragrunt, and CLI versions** and are published on release; `entrypoint.sh` supports both directory and command invocation modes — keep both working.
+- **The runner Dockerfiles pin Terraform and Terragrunt, and the AWS CLI is hash-locked in `containers/requirements.txt`**; the Azure CLI is not pinned (it is installed from `aka.ms/InstallAzureCLIDeb`). Images are published on release; `entrypoint.sh` supports both directory and command invocation modes — keep both working.
 - `scm_integration.ps1` runs with deployment credentials; parameters must be quoted and never interpolated from untrusted input.
 
 ### Commands a reviewer should be able to quote
