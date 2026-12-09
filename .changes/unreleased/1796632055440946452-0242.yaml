@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'corrected `AGENTS.md`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README.md` and the code-review skill: outputs take no `type`, `terraform validate` needs `terraform init -backend=false` first, the Azure CLI is not pinned, and the stack''s `variables.tf` is a symlink'
-time: '2026-12-07T08:27:35.440866062Z'

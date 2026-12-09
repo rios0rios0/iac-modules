@@ -8,6 +8,17 @@ nothing.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
+### Added
+
+- added `.gitignore` with the shared ignore rules of `rios0rios0/pipelines`
+
+### Changed
+
+- changed the Docker base image `hashicorp/terraform` from `1.17.2` to `1.17.3`
+- corrected `AGENTS.md`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README.md` and the code-review skill: outputs take no `type`, `terraform validate` needs `terraform init -backend=false` first, the Azure CLI is not pinned, and the stack's `variables.tf` is a symlink
+
 ## [0.5.11] - 2026-11-16
 
 ### Changed
