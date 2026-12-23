@@ -8,6 +8,12 @@ nothing.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+
 ## [0.6.0] - 2026-12-09
 
 ### Added
