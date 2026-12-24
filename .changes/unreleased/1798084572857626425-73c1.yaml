@@ -1,0 +1,3 @@
+kind: 'Security'
+body: 'restricted the `GITHUB_TOKEN` of the `publish_docker_images.yml` workflow to `contents: read` and `packages: write`, what it needs to check out the repository and push the images, instead of the repository''s default, which can write everything'
+time: '2026-12-24T03:56:12.857517338Z'
