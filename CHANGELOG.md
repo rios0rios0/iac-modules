@@ -8,6 +8,12 @@ nothing.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-30
+
+### Security
+
+- restricted the `GITHUB_TOKEN` of the `publish_docker_images.yml` workflow to `contents: read` and `packages: write`, what it needs to check out the repository and push the images, instead of the repository's default, which can write everything
+
 ## [0.7.0] - 2026-12-23
 
 ### Added
