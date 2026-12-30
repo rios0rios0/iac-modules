@@ -32,12 +32,13 @@ docker build -t terragrunt-aws -f containers/terragrunt-aws.Dockerfile container
 ## Versions
 
 Pinned versions live in the sources, not here: Terraform and Terragrunt in `containers/terragrunt-*.Dockerfile`
-(the AWS image's `FROM hashicorp/terraform:<ver>` tag is bumped automatically; the Azure image pins `TERRAFORM_VER`,
+(the AWS image takes Terraform from its `FROM hashicorp/terraform:<ver>` tag; the Azure image pins `TERRAFORM_VER`,
 so the two differ), and the hash-locked AWS CLI in `containers/requirements.txt`.
 
 ## Conventions
 
-- Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`) per the [Development Guide](https://github.com/rios0rios0/guide/wiki).
+- Commit subjects are `type(scope): message` in simple past tense, lowercase, no trailing period
+  (e.g. `fix(ci): restricted the image publishing token`), per the [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 - Always run `terraform fmt -recursive` before committing.
 - Record changes with `chlog new --kind <Kind> --body '...'`, which writes a fragment under
   `.changes/unreleased/`. `CHANGELOG.md` is generated from those fragments and is never edited by hand.

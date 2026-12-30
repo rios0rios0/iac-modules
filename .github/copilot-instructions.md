@@ -82,7 +82,7 @@ iac-modules/
    ```
    `terraform validate` must run inside an initialised module directory — the repo has no root-level `.tf` files.
 5. Add a changelog fragment: `chlog new --kind <Kind> --body '...'`. Never edit `CHANGELOG.md` — it is generated from the fragments.
-6. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow) (Conventional Commits: `feat:`, `fix:`, `chore:`, etc.).
+6. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow): `type(scope): message` in simple past tense (e.g. `fix(ci): restricted the image publishing token`).
 7. Open a pull request against `main`.
 
 ## Build Commands
@@ -159,7 +159,7 @@ No Terraform validation workflow runs on pull requests at present; validation is
 - Always run `terraform validate` from the module directory to catch syntax errors before committing.
 - Keep modules focused: one module = one logical resource or tightly coupled resource group.
 - Document every variable and output with a `description` attribute.
-- Record all user-visible changes as a [chlog](https://github.com/luizjhonata/chlog) fragment (`chlog new --kind <Kind> --body '...'`); `CHANGELOG.md` is generated from them at release time.
+- Record every change as a [chlog](https://github.com/luizjhonata/chlog) fragment (`chlog new --kind <Kind> --body '...'`); `CHANGELOG.md` is generated from them at release time.
 
 ## Common Tasks
 
